@@ -15,7 +15,7 @@ class PageSelect extends StatefulWidget {
 class _PageSelectState extends State<PageSelect> {
   int _currentIndex = 0;
   Timer? _autoScrollTimer;
-  final int _totalImages = 5;
+  final int _totalImages = 7;
   bool showScroll = true;
   bool _showNetworkWarning = false;
 
@@ -106,17 +106,17 @@ class _PageSelectState extends State<PageSelect> {
           // 이미지 슬라이더
           Positioned(
             left: (375 * widthRatio - 340 * widthRatio) / 2,
-            top: 120 * heightRatio,
+            top: 100 * heightRatio,
             child: SizedBox(
               width: 340 * widthRatio,
-              height: 200 * heightRatio,
+              height: 230 * heightRatio,
               child: Stack(
                 children: [
                   // 이미지
                   Image.asset(
                     'assets/images/tophospital_${_currentIndex + 1}.png',
                     width: 340 * widthRatio,
-                    height: 200 * heightRatio,
+                    height: 230 * heightRatio,
                     fit: BoxFit.contain,
                   ),
 
@@ -181,7 +181,7 @@ class _PageSelectState extends State<PageSelect> {
                     // 앱 소개
                     SizedBox(
                       width: 300 * widthRatio,
-                      height: 54 * heightRatio,
+                      height: 40 * heightRatio,
                       child: GestureDetector(
                         onTap: () => Navigator.push(
                           context,

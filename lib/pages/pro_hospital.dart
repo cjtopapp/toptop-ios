@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:video_player/video_player.dart';
+// import 'package:video_player/video_player.dart';  // 나중에 복구 가능
 import 'page_select.dart';
 import 'pro_home.dart';
 import 'pro_adm.dart';
@@ -21,12 +21,15 @@ class ProHospital extends StatefulWidget {
 }
 
 class _ProHospitalState extends State<ProHospital> {
-  late VideoPlayerController _controller;
+  // 동영상 관련 변수 - 나중에 복구 가능
+  // late VideoPlayerController _controller;
   bool showScroll = true;
 
   @override
   void initState() {
     super.initState();
+    // 동영상 초기화 - 나중에 복구 가능
+    /*
     _controller = VideoPlayerController.network(
       'https://res.cloudinary.com/dvax38khk/video/upload/v1737937808/video_hospital_pmfs2g.mp4',
     )..initialize().then((_) {
@@ -34,6 +37,7 @@ class _ProHospitalState extends State<ProHospital> {
         _controller.play();
       });
     });
+    */
     Future.delayed(const Duration(seconds: 2), () {
       if (mounted) {
         setState(() => showScroll = false);
@@ -57,11 +61,14 @@ class _ProHospitalState extends State<ProHospital> {
   }
 // reserve   // 2.1.2
 
+  // 동영상 dispose - 나중에 복구 가능
+  /*
   @override
   void dispose() {
     _controller.dispose();
     super.dispose();
   }
+  */
 
   @override
   Widget build(BuildContext context) {
@@ -112,6 +119,8 @@ class _ProHospitalState extends State<ProHospital> {
           ),
 // reserve   // 2.1.2
 
+          // 동영상 플레이어 위젯 - 나중에 복구 가능
+          /*
           Positioned(
             left: (375 * widthRatio - 320 * widthRatio) / 2,   // size box #3
             top: 120 * heightRatio,
@@ -126,6 +135,7 @@ class _ProHospitalState extends State<ProHospital> {
             )
                 : const SizedBox.shrink(),
           ),
+          */
           Positioned(
             left: 0 * widthRatio,
             top: 605 * heightRatio,  // size mix
@@ -194,10 +204,10 @@ class _ProHospitalState extends State<ProHospital> {
           ),
           Positioned(
             left: (375 * widthRatio - 320 * widthRatio) / 2,   // size box #3
-            top: 310 * heightRatio,   // size box #3
+            top: 150 * heightRatio,   // size box #3
             child: SizedBox(
               width: 320 * widthRatio,
-              height: 250 * heightRatio,
+              height: 410 * heightRatio,
               child: SingleChildScrollView(
                 child: Column(
                   children: [

@@ -156,6 +156,8 @@ class _ProFaqState extends State<ProFaq> {
                   controller: _newsController,
                   child: Column(
                     children: [
+                      banner('assets/images/news_21.jpg', 'https://blog.naver.com/cjtop_hospital/224056660581', widthRatio, heightRatio),
+                      banner('assets/images/news_20.jpg', 'https://blog.naver.com/cjtop_hospital/224052220407', widthRatio, heightRatio),
                       banner('assets/images/news_1.jpg', 'https://blog.naver.com/cjtop_hospital/224044556371', widthRatio, heightRatio),
                       banner('assets/images/news_2.jpg', 'https://blog.naver.com/cjtop_hospital/224026777698', widthRatio, heightRatio),
                       banner('assets/images/news_3.jpg', 'https://blog.naver.com/cjtop_hospital/224018407956', widthRatio, heightRatio),
@@ -196,6 +198,8 @@ class _ProFaqState extends State<ProFaq> {
                   controller: _rpController,
                   child: Column(
                     children: [
+                      banner('assets/images/rp_20.png', 'https://www.medisobizanews.com/news/articleView.html?idxno=131858', widthRatio, heightRatio),
+                      banner('assets/images/rp_19.png', 'https://www.biotimes.co.kr/news/articleView.html?idxno=24971', widthRatio, heightRatio),
                       banner('assets/images/rp_1.jpg', 'https://www.hinews.co.kr/view.php?ud=2025062614511020466aa9cc43d0_48', widthRatio, heightRatio),
                       banner('assets/images/rp_2.jpg', 'https://www.biotimes.co.kr/news/articleView.html?idxno=21845', widthRatio, heightRatio),
                       banner('assets/images/rp_3.jpg', 'https://www.rapportian.com/news/articleView.html?idxno=221329', widthRatio, heightRatio),

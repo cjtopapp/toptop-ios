@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:video_player/video_player.dart';
+// import 'package:video_player/video_player.dart';  // 나중에 복구 가능
 import 'pro_home.dart';
 import 'pro_hospital.dart';
 import 'pro_faq.dart';
@@ -24,12 +24,15 @@ class _ProAdmState extends State<ProAdm> {
   bool showTimeOp = false;
   bool showTimeAdm1 = false;
   bool showTimeAdm2 = false;
-  late VideoPlayerController _controller;
+  // 동영상 관련 변수 - 나중에 복구 가능
+  // late VideoPlayerController _controller;
 
   @override
   void initState() {
     super.initState();
     showLay2 = true;
+    // 동영상 초기화 - 나중에 복구 가능
+    /*
     _controller = VideoPlayerController.network(
       'https://res.cloudinary.com/dvax38khk/video/upload/v1737937820/video_adm_hrus68.mp4',
     )..initialize().then((_) {
@@ -37,17 +40,21 @@ class _ProAdmState extends State<ProAdm> {
         _controller.play();
       });
     });
+    */
 
     Future.delayed(const Duration(seconds: 2), () {
       if (mounted) setState(() => showScroll = false);
     });
   }
 
+  // 동영상 dispose - 나중에 복구 가능
+  /*
   @override
   void dispose() {
     _controller.dispose();
     super.dispose();
   }
+  */
 
   void toggleTimeDc() => setState(() => showTimeDc = !showTimeDc);
   void toggleTimeOp() => setState(() => showTimeOp = !showTimeOp);
@@ -141,6 +148,8 @@ class _ProAdmState extends State<ProAdm> {
           ),
 // reserve   // 2.1.2
 
+          // 동영상 플레이어 위젯 - 나중에 복구 가능
+          /*
           Positioned(
             left: (375 * widthRatio - 320 * widthRatio) / 2,   // sizebox #3
             top: 120 * heightRatio,
@@ -159,13 +168,14 @@ class _ProAdmState extends State<ProAdm> {
                   : const SizedBox.shrink(),
             ),
           ),
+          */
           if (showLay2)
             Positioned(
               left: (375 * widthRatio - 320 * widthRatio) / 2,   // size box #3
-              top: 310 * heightRatio,
+              top: 150 * heightRatio,
               child: SizedBox(
                 width: 320 * widthRatio,
-                height: 250 * heightRatio,
+                height: 410 * heightRatio,
                 child: SingleChildScrollView(
                   child: Column(
                     children: [
