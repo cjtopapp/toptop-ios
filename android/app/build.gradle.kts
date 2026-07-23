@@ -40,7 +40,7 @@ android {
     defaultConfig {
         applicationId = "com.cjtoph.app.cjtoph"
         minSdk = flutter.minSdkVersion
-        targetSdk = flutter.targetSdkVersion
+        targetSdk = 36
         versionCode = flutter.versionCode
         versionName = flutter.versionName
     }
