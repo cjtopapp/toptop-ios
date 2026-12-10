@@ -88,7 +88,7 @@ class _PageSelectState extends State<PageSelect> {
     padding: const EdgeInsets.only(bottom: 15),
     child: GestureDetector(
       onTap: () => launchLink(url),
-      child: Image.asset(asset, fit: BoxFit.contain),
+      child: Image.asset(asset, cacheWidth: (300 / 375 * MediaQuery.of(context).size.width * 2.5).round().clamp(1, 4096).toInt(), fit: BoxFit.contain),
     ),
   );
 
@@ -117,6 +117,7 @@ class _PageSelectState extends State<PageSelect> {
                     'assets/images/tophospital_${_currentIndex + 1}.png',
                     width: 340 * widthRatio,
                     height: 230 * heightRatio,
+                    cacheWidth: (340 * widthRatio * 2.5).round().clamp(1, 4096).toInt(),
                     fit: BoxFit.contain,
                   ),
 
@@ -189,6 +190,7 @@ class _PageSelectState extends State<PageSelect> {
                         ),
                         child: Image.asset(
                           'assets/images/select_app.png',
+                          cacheWidth: (300 * widthRatio * 2.5).round().clamp(1, 4096).toInt(),
                           fit: BoxFit.contain,
                         ),
                       ),
@@ -206,6 +208,7 @@ class _PageSelectState extends State<PageSelect> {
                         ),
                         child: Image.asset(
                           'assets/images/select_toptop.png',
+                          cacheWidth: (300 * widthRatio * 2.5).round().clamp(1, 4096).toInt(),
                           fit: BoxFit.contain,
                         ),
                       ),
@@ -232,7 +235,7 @@ class _PageSelectState extends State<PageSelect> {
               child: SizedBox(
                 width: 150 * widthRatio,
                 height: 150 * heightRatio,
-                child: Image.asset('assets/images/scroll_updown.png', fit: BoxFit.contain),
+                child: Image.asset('assets/images/scroll_updown.png', cacheWidth: (150 * widthRatio * 2.5).round().clamp(1, 4096).toInt(), fit: BoxFit.contain),
               ),
             ),
 
@@ -244,7 +247,7 @@ class _PageSelectState extends State<PageSelect> {
               child: SizedBox(
                 width: 150 * widthRatio,
                 height: 150 * heightRatio,
-                child: Image.asset('assets/images/scroll_network.png', fit: BoxFit.contain),
+                child: Image.asset('assets/images/scroll_network.png', cacheWidth: (150 * widthRatio * 2.5).round().clamp(1, 4096).toInt(), fit: BoxFit.contain),
               ),
             ),
 
@@ -257,6 +260,7 @@ class _PageSelectState extends State<PageSelect> {
               height: 50 * heightRatio,
               child: Image.asset(
                 'assets/images/logo_main.png',
+                cacheWidth: (200 * widthRatio * 2.5).round().clamp(1, 4096).toInt(),
                 fit: BoxFit.contain,
               ),
             ),

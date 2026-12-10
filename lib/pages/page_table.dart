@@ -62,6 +62,7 @@ class _PageTableState extends State<PageTable> {
                 height: 50 * heightRatio,
                 child: Image.asset(
                   'assets/images/logo.png',
+                  cacheWidth: (200 * widthRatio * 2.5).round().clamp(1, 4096).toInt(),
                   fit: BoxFit.contain,
                 ),
               ),
@@ -79,6 +80,7 @@ class _PageTableState extends State<PageTable> {
                 height: 50 * heightRatio,
                 child: Image.asset(
                   'assets/images/logo_toptop.png',
+                  cacheWidth: (85 * widthRatio * 2.5).round().clamp(1, 4096).toInt(),
                   fit: BoxFit.contain,
                 ),
               ),
@@ -97,6 +99,7 @@ class _PageTableState extends State<PageTable> {
                 child: Image.asset(
                   'assets/images/image_table.png',
                   width: 350 * widthRatio,
+                  cacheWidth: (350 * widthRatio * 2.5).round().clamp(1, 4096).toInt(),
                   fit: BoxFit.fitWidth,
                 ),
               ),
@@ -115,6 +118,7 @@ class _PageTableState extends State<PageTable> {
                 height: 70 * heightRatio,
                 child: Image.asset(
                   'assets/images/back.png',
+                  cacheWidth: (70 * widthRatio * 2.5).round().clamp(1, 4096).toInt(),
                   fit: BoxFit.contain,
                 ),
               ),
@@ -129,6 +133,7 @@ class _PageTableState extends State<PageTable> {
                 height: 150 * heightRatio,
                 child: Image.asset(
                   'assets/images/scroll_updown.png',
+                  cacheWidth: (150 * widthRatio * 2.5).round().clamp(1, 4096).toInt(),
                   fit: BoxFit.contain,
                 ),
               ),

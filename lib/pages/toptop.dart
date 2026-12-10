@@ -26,15 +26,26 @@ class _ToptopState extends State<Toptop> {
   void initState() {
     super.initState();
     _loadHistory();
-    _controller.addListener(() {
-      setState(() {
-        remaining = 200 - _controller.text.length;
-      });
+    _controller.addListener(_onTextChanged);
+  }
+
+  void _onTextChanged() {
+    if (!mounted) return;
+    setState(() {
+      remaining = 200 - _controller.text.length;
     });
+  }
+
+  @override
+  void dispose() {
+    _controller.removeListener(_onTextChanged);
+    _controller.dispose();
+    super.dispose();
   }
 
   Future<void> _loadHistory() async {
     final prefs = await SharedPreferences.getInstance();
+    if (!mounted) return;
     final historyJson = prefs.getString('chat_history');
     if (historyJson != null) {
       conversationHistory = List<Map<String, String>>.from(
@@ -79,7 +90,7 @@ class _ToptopState extends State<Toptop> {
               child: SizedBox(
                 width: 200 * widthRatio,
                 height: 200 * heightRatio,
-                child: Image.asset('assets/images/toptop.png', fit: BoxFit.contain),
+                child: Image.asset('assets/images/toptop.png', cacheWidth: (200 * widthRatio * 2.5).round().clamp(1, 4096).toInt(), fit: BoxFit.contain),
               ),
             )
                 : Positioned(
@@ -88,7 +99,7 @@ class _ToptopState extends State<Toptop> {
               child: SizedBox(
                 width: 335 * widthRatio,
                 height: 200 * heightRatio,
-                child: Image.network(_imageUrl!, fit: BoxFit.cover),
+                child: Image.network(_imageUrl!, cacheWidth: 800, fit: BoxFit.cover),
               ),
             ),
             Positioned(
@@ -157,6 +168,7 @@ class _ToptopState extends State<Toptop> {
                     });
 
                     final result = await FlaskAPI.fetchToptopAnswer(userQuestion, conversationHistory);
+                    if (!mounted) return;
                     final assistantAnswer = result['answer'];
 
                     setState(() {
@@ -185,6 +197,7 @@ class _ToptopState extends State<Toptop> {
                       ? const CircularProgressIndicator()
                       : Image.asset(
                     isAnswered ? 'assets/images/text_esc.png' : 'assets/images/text_enter.png',
+                    cacheWidth: (50 * widthRatio * 2.5).round().clamp(1, 4096).toInt(),
                     fit: BoxFit.contain,
                   ),
                 ),
@@ -197,7 +210,7 @@ class _ToptopState extends State<Toptop> {
               child: SizedBox(
                 width: 340 * widthRatio,
                 height: 175 * heightRatio,
-                child: Image.asset('assets/images/doctors_new.png', fit: BoxFit.contain),
+                child: Image.asset('assets/images/doctors_new.png', cacheWidth: (340 * widthRatio * 2.5).round().clamp(1, 4096).toInt(), fit: BoxFit.contain),
               ),
             ),
 
@@ -239,7 +252,7 @@ class _ToptopState extends State<Toptop> {
                 child: SizedBox(
                   width: 70 * widthRatio,
                   height: 70 * heightRatio,
-                  child: Image.asset('assets/images/back_toptop.png', fit: BoxFit.contain),
+                  child: Image.asset('assets/images/back_toptop.png', cacheWidth: (70 * widthRatio * 2.5).round().clamp(1, 4096).toInt(), fit: BoxFit.contain),
                 ),
               ),
             ),

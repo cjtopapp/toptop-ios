@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:video_player/video_player.dart';
+import '../main.dart' show appRouteObserver;
 import 'page_select.dart';
 import 'pro_hospital.dart';
 import 'toptop.dart';
@@ -13,15 +14,17 @@ class PageOS2 extends StatefulWidget {
   State<PageOS2> createState() => _PageOS2State();
 }
 
-class _PageOS2State extends State<PageOS2> {
+class _PageOS2State extends State<PageOS2> with WidgetsBindingObserver, RouteAware {
   late VideoPlayerController _videoController;
 
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     _videoController = VideoPlayerController.network(
       'https://res.cloudinary.com/dvax38khk/video/upload/v1737937802/OS2_intro_oiuqd0.mp4',
     )..initialize().then((_) {
+      if (!mounted) return;
       setState(() {
         _videoController.play();
       });
@@ -46,8 +49,31 @@ class _PageOS2State extends State<PageOS2> {
 
   @override
   void dispose() {
+    appRouteObserver.unsubscribe(this);
+    WidgetsBinding.instance.removeObserver(this);
     _videoController.dispose();
     super.dispose();
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final route = ModalRoute.of(context);
+    if (route != null) appRouteObserver.subscribe(this, route);
+  }
+
+  // 다른 화면이 위에 push되면 영상을 일시정지 (복귀 시 자동 재생하지 않음)
+  @override
+  void didPushNext() {
+    final c = _videoController;
+    if (c != null && c.value.isInitialized) c.pause();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.paused || state == AppLifecycleState.inactive) {
+      if (_videoController.value.isInitialized) _videoController.pause();
+    }
   }
 
   void enterDetailMode() => setState(() => showDetailOnly = true);
@@ -73,6 +99,7 @@ class _PageOS2State extends State<PageOS2> {
                 height: 240 * heightRatio,   // size box #3
                 child: Image.asset(
                   'assets/images/intro_OS2.png',
+                  cacheWidth: (320 * widthRatio * 2.5).round().clamp(1, 4096).toInt(),
                   fit: BoxFit.contain,
                 ),
               ),
@@ -122,6 +149,7 @@ class _PageOS2State extends State<PageOS2> {
                 height: 50 * heightRatio,
                 child: Image.asset(
                   'assets/images/logo.png',
+                  cacheWidth: (200 * widthRatio * 2.5).round().clamp(1, 4096).toInt(),
                   fit: BoxFit.contain,
                 ),
               ),
@@ -139,6 +167,7 @@ class _PageOS2State extends State<PageOS2> {
                 height: 50 * heightRatio,
                 child: Image.asset(
                   'assets/images/logo_toptop.png',
+                  cacheWidth: (85 * widthRatio * 2.5).round().clamp(1, 4096).toInt(),
                   fit: BoxFit.contain,
                 ),
               ),
@@ -159,6 +188,7 @@ class _PageOS2State extends State<PageOS2> {
                 height: 70 * heightRatio,
                 child: Image.asset(
                   'assets/images/back.png',
+                  cacheWidth: (70 * widthRatio * 2.5).round().clamp(1, 4096).toInt(),
                   fit: BoxFit.contain,
                 ),
               ),

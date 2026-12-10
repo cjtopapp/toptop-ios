@@ -19,6 +19,7 @@ class _ReservationWebViewState extends State<ReservationWebView> {
       ..addJavaScriptChannel(
         'FlutterClose',
         onMessageReceived: (JavaScriptMessage message) {
+          if (!mounted) return;
           if (message.message == 'close') {
             Navigator.of(context).pop();
           }
@@ -26,10 +27,23 @@ class _ReservationWebViewState extends State<ReservationWebView> {
       )
       ..setNavigationDelegate(
         NavigationDelegate(
-          onPageFinished: (url) => setState(() => _isLoading = false),
+          onPageFinished: (url) {
+            if (!mounted) return;
+            setState(() => _isLoading = false);
+          },
         ),
       )
       ..loadHtmlString(_getReservationHtml());
+  }
+
+  @override
+  void dispose() {
+    // 네이티브 WebView 리소스를 해제하기 위해 빈 페이지로 전환하고 JS 채널/델리게이트를 정리
+    final controller = _controller;
+    controller.removeJavaScriptChannel('FlutterClose').catchError((_) {});
+    controller.setNavigationDelegate(NavigationDelegate()).catchError((_) {});
+    controller.loadRequest(Uri.parse('about:blank')).catchError((_) {});
+    super.dispose();
   }
 
   String _getReservationHtml() {

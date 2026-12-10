@@ -101,7 +101,7 @@ class _ProAdmState extends State<ProAdm> {
         child: SizedBox(
           width: 340 * widthRatio,
           height: 490 * heightRatio,   // size box #3
-          child: Image.asset(asset, fit: BoxFit.contain),
+          child: Image.asset(asset, cacheWidth: (340 * widthRatio * 2.5).round().clamp(1, 4096).toInt(), fit: BoxFit.contain),
         ),
       ),
     );
@@ -124,6 +124,7 @@ class _ProAdmState extends State<ProAdm> {
                 height: 50 * heightRatio,
                 child: Image.asset(
                   'assets/images/logo.png',
+                  cacheWidth: (200 * widthRatio * 2.5).round().clamp(1, 4096).toInt(),
                   fit: BoxFit.contain,
                 ),
               ),
@@ -141,6 +142,7 @@ class _ProAdmState extends State<ProAdm> {
                 height: 50 * heightRatio,
                 child: Image.asset(
                   'assets/images/logo_toptop.png',
+                  cacheWidth: (85 * widthRatio * 2.5).round().clamp(1, 4096).toInt(),
                   fit: BoxFit.contain,
                 ),
               ),
@@ -182,32 +184,32 @@ class _ProAdmState extends State<ProAdm> {
                       const SizedBox(height: 20),   // ### size mix
                       GestureDetector(
                         onTap: toggleTimeAdm,
-                        child: Image.asset('assets/images/pro_adm.png', fit: BoxFit.contain),
+                        child: Image.asset('assets/images/pro_adm.png', cacheWidth: (320 * widthRatio * 2.5).round().clamp(1, 4096).toInt(), fit: BoxFit.contain),
                       ),
                       const SizedBox(height: 20),   // ### size mix
                       GestureDetector(
                         onTap: toggleTimeOp,
-                        child: Image.asset('assets/images/pro_op.png', fit: BoxFit.contain),
+                        child: Image.asset('assets/images/pro_op.png', cacheWidth: (320 * widthRatio * 2.5).round().clamp(1, 4096).toInt(), fit: BoxFit.contain),
                       ),
                       const SizedBox(height: 20),   // ### size mix
                       GestureDetector(
                         onTap: toggleTimeDc,
-                        child: Image.asset('assets/images/pro_dc.png', fit: BoxFit.contain),
+                        child: Image.asset('assets/images/pro_dc.png', cacheWidth: (320 * widthRatio * 2.5).round().clamp(1, 4096).toInt(), fit: BoxFit.contain),
                       ),
                       const SizedBox(height: 20),   // ### size mix
                       GestureDetector(
                         onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const PageDx())),
-                        child: Image.asset('assets/images/pro_dx.png', fit: BoxFit.contain),
+                        child: Image.asset('assets/images/pro_dx.png', cacheWidth: (320 * widthRatio * 2.5).round().clamp(1, 4096).toInt(), fit: BoxFit.contain),
                       ),
                       const SizedBox(height: 20),   // ### size mix
                       GestureDetector(
                         onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const PageBuild())),
-                        child: Image.asset('assets/images/open_build.png', fit: BoxFit.contain),
+                        child: Image.asset('assets/images/open_build.png', cacheWidth: (320 * widthRatio * 2.5).round().clamp(1, 4096).toInt(), fit: BoxFit.contain),
                       ),
                       const SizedBox(height: 20),   // ### size mix
                       GestureDetector(
                         onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const PageQuestion())),
-                        child: Image.asset('assets/images/open_question.png', fit: BoxFit.contain),
+                        child: Image.asset('assets/images/open_question.png', cacheWidth: (320 * widthRatio * 2.5).round().clamp(1, 4096).toInt(), fit: BoxFit.contain),
                       ),
                       const SizedBox(height: 30),
                     ],
@@ -222,7 +224,7 @@ class _ProAdmState extends State<ProAdm> {
               child: SizedBox(
                 width: 150 * widthRatio,
                 height: 150 * heightRatio,
-                child: Image.asset('assets/images/scroll_updown.png', fit: BoxFit.contain),
+                child: Image.asset('assets/images/scroll_updown.png', cacheWidth: (150 * widthRatio * 2.5).round().clamp(1, 4096).toInt(), fit: BoxFit.contain),
               ),
             ),
           if (showTimeDc) timeImage('assets/images/time_dc.png', toggleTimeDc),
@@ -237,7 +239,7 @@ class _ProAdmState extends State<ProAdm> {
               child: SizedBox(
                 width: 93 * widthRatio,
                 height: 50 * heightRatio,
-                child: Image.asset('assets/images/icon_home_basic.png', fit: BoxFit.contain),
+                child: Image.asset('assets/images/icon_home_basic.png', cacheWidth: (93 * widthRatio * 2.5).round().clamp(1, 4096).toInt(), fit: BoxFit.contain),
               ),
             ),
           ),
@@ -249,7 +251,7 @@ class _ProAdmState extends State<ProAdm> {
               child: SizedBox(
                 width: 93 * widthRatio,
                 height: 50 * heightRatio,
-                child: Image.asset('assets/images/icon_hos_basic.png', fit: BoxFit.contain),
+                child: Image.asset('assets/images/icon_hos_basic.png', cacheWidth: (93 * widthRatio * 2.5).round().clamp(1, 4096).toInt(), fit: BoxFit.contain),
               ),
             ),
           ),
@@ -261,7 +263,7 @@ class _ProAdmState extends State<ProAdm> {
               child: SizedBox(
                 width: 93 * widthRatio,
                 height: 50 * heightRatio,
-                child: Image.asset('assets/images/icon_adm_color.png', fit: BoxFit.contain),
+                child: Image.asset('assets/images/icon_adm_color.png', cacheWidth: (93 * widthRatio * 2.5).round().clamp(1, 4096).toInt(), fit: BoxFit.contain),
               ),
             ),
           ),
@@ -273,7 +275,7 @@ class _ProAdmState extends State<ProAdm> {
               child: SizedBox(
                 width: 93 * widthRatio,
                 height: 50 * heightRatio,
-                child: Image.asset('assets/images/icon_faq_basic.png', fit: BoxFit.contain),
+                child: Image.asset('assets/images/icon_faq_basic.png', cacheWidth: (93 * widthRatio * 2.5).round().clamp(1, 4096).toInt(), fit: BoxFit.contain),
               ),
             ),
           ),

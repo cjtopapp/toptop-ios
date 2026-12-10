@@ -79,6 +79,7 @@ class _PageDxState extends State<PageDx> {
                 height: 50 * heightRatio,
                 child: Image.asset(
                   'assets/images/logo.png',
+                  cacheWidth: (200 * widthRatio * 2.5).round().clamp(1, 4096).toInt(),
                   fit: BoxFit.contain,
                 ),
               ),
@@ -96,6 +97,7 @@ class _PageDxState extends State<PageDx> {
                 height: 50 * heightRatio,
                 child: Image.asset(
                   'assets/images/logo_toptop.png',
+                  cacheWidth: (85 * widthRatio * 2.5).round().clamp(1, 4096).toInt(),
                   fit: BoxFit.contain,
                 ),
               ),
@@ -113,6 +115,7 @@ class _PageDxState extends State<PageDx> {
                 height: 70 * heightRatio,
                 child: Image.asset(
                   'assets/images/back.png',
+                  cacheWidth: (70 * widthRatio * 2.5).round().clamp(1, 4096).toInt(),
                   fit: BoxFit.contain,
                 ),
               ),
@@ -128,6 +131,7 @@ class _PageDxState extends State<PageDx> {
                 height: 40 * heightRatio,
                 child: Image.asset(
                   'assets/images/bar_upper.png',
+                  cacheWidth: (300 * widthRatio * 2.5).round().clamp(1, 4096).toInt(),
                   fit: BoxFit.contain,
                 ),
               ),
@@ -143,6 +147,7 @@ class _PageDxState extends State<PageDx> {
                 height: 40 * heightRatio,
                 child: Image.asset(
                   'assets/images/bar_back.png',
+                  cacheWidth: (300 * widthRatio * 2.5).round().clamp(1, 4096).toInt(),
                   fit: BoxFit.contain,
                 ),
               ),
@@ -158,6 +163,7 @@ class _PageDxState extends State<PageDx> {
                 height: 40 * heightRatio,
                 child: Image.asset(
                   'assets/images/bar_jp.png',
+                  cacheWidth: (300 * widthRatio * 2.5).round().clamp(1, 4096).toInt(),
                   fit: BoxFit.contain,
                 ),
               ),
@@ -174,6 +180,7 @@ class _PageDxState extends State<PageDx> {
                   height: 460 * heightRatio,   // sizebox #3
                   child: Image.asset(
                     'assets/images/$visibleTime',
+                    cacheWidth: (320 * widthRatio * 2.5).round().clamp(1, 4096).toInt(),
                     fit: BoxFit.contain,
                   ),
                 ),
@@ -190,6 +197,7 @@ class _PageDxState extends State<PageDx> {
                   height: 460 * heightRatio,   // sizebox #3
                   child: Image.asset(
                     'assets/images/$visibleTimeButton',
+                    cacheWidth: (320 * widthRatio * 2.5).round().clamp(1, 4096).toInt(),
                     fit: BoxFit.cover,
                   ),
                 ),

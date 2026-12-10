@@ -23,7 +23,16 @@ import 'package:in_app_update/in_app_update.dart';
 import 'package:store_redirect/store_redirect.dart';
 // ~2.1.0
 
-void main() => runApp(const MyApp());
+/// 화면 위에 다른 라우트가 push될 때 아래 화면의 영상을 멈추기 위한 전역 RouteObserver
+final RouteObserver<ModalRoute<void>> appRouteObserver = RouteObserver<ModalRoute<void>>();
+
+void main() {
+  WidgetsFlutterBinding.ensureInitialized();
+  // 디코딩된 비트맵이 무한정 쌓이지 않도록 이미지 캐시 한도 제한
+  PaintingBinding.instance.imageCache.maximumSizeBytes = 50 * 1024 * 1024; // 50 MB
+  PaintingBinding.instance.imageCache.maximumSize = 100;
+  runApp(const MyApp());
+}
 
 // 2.1.0~
 class MyApp extends StatelessWidget {
@@ -31,6 +40,7 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) => MaterialApp(
     debugShowCheckedModeBanner: false,
+    navigatorObservers: [appRouteObserver],
     home: UpdateGate(
       androidId: 'com.cjtoph.app.cjtoph',
       iOSAppId: '6746877257',
@@ -46,15 +56,17 @@ class PageOpening extends StatefulWidget {
   State<PageOpening> createState() => _PageOpeningState();
 }
 
-class _PageOpeningState extends State<PageOpening> {
+class _PageOpeningState extends State<PageOpening> with WidgetsBindingObserver {
   late VideoPlayerController _controller;
   bool _videoInitialized = false;
 
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     _controller = VideoPlayerController.asset('assets/videos/opening.mp4')
       ..initialize().then((_) {
+        if (!mounted) return;
         setState(() {
           _videoInitialized = true;
           _controller.play();
@@ -74,8 +86,16 @@ class _PageOpeningState extends State<PageOpening> {
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     _controller.dispose();
     super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.paused || state == AppLifecycleState.inactive) {
+      if (_controller.value.isInitialized) _controller.pause();
+    }
   }
 
   @override
@@ -97,6 +117,7 @@ class _PageOpeningState extends State<PageOpening> {
                 height: 160 * heightRatio,
                 child: Image.asset(
                   'assets/images/loading.png',
+                  cacheWidth: (160 * widthRatio * 2.5).round().clamp(1, 4096).toInt(),
                   fit: BoxFit.contain,
                 )
             ),

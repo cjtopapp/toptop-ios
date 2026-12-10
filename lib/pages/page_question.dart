@@ -87,6 +87,7 @@ class _PageQuestionState extends State<PageQuestion> {
                 height: 50 * heightRatio,
                 child: Image.asset(
                   'assets/images/logo.png',
+                  cacheWidth: (200 * widthRatio * 2.5).round().clamp(1, 4096).toInt(),
                   fit: BoxFit.contain,
                 ),
               ),
@@ -104,6 +105,7 @@ class _PageQuestionState extends State<PageQuestion> {
                 height: 50 * heightRatio,
                 child: Image.asset(
                   'assets/images/logo_toptop.png',
+                  cacheWidth: (85 * widthRatio * 2.5).round().clamp(1, 4096).toInt(),
                   fit: BoxFit.contain,
                 ),
               ),
@@ -122,7 +124,7 @@ class _PageQuestionState extends State<PageQuestion> {
               child: SizedBox(
                 width: 70 * widthRatio,
                 height: 70 * heightRatio,
-                child: Image.asset('assets/images/back.png', fit: BoxFit.contain),
+                child: Image.asset('assets/images/back.png', cacheWidth: (70 * widthRatio * 2.5).round().clamp(1, 4096).toInt(), fit: BoxFit.contain),
               ),
             ),
           ),
@@ -141,7 +143,7 @@ class _PageQuestionState extends State<PageQuestion> {
                         child: SizedBox(
                           width: 300 * widthRatio,
                           height: 150 * heightRatio,
-                          child: Image.asset('assets/images/OS2.png', fit: BoxFit.contain),
+                          child: Image.asset('assets/images/OS2.png', cacheWidth: (300 * widthRatio * 2.5).round().clamp(1, 4096).toInt(), fit: BoxFit.contain),
                         ),
                       ),
                       // SizedBox(height: 10 * heightRatio),
@@ -150,7 +152,7 @@ class _PageQuestionState extends State<PageQuestion> {
                         child: SizedBox(
                           width: 300 * widthRatio,
                           height: 150 * heightRatio,
-                          child: Image.asset('assets/images/OS1.png', fit: BoxFit.contain),
+                          child: Image.asset('assets/images/OS1.png', cacheWidth: (300 * widthRatio * 2.5).round().clamp(1, 4096).toInt(), fit: BoxFit.contain),
                         ),
                       ),
                       // SizedBox(height: 10 * heightRatio),
@@ -159,7 +161,7 @@ class _PageQuestionState extends State<PageQuestion> {
                         child: SizedBox(
                           width: 300 * widthRatio,
                           height: 150 * heightRatio,
-                          child: Image.asset('assets/images/NS.png', fit: BoxFit.contain),
+                          child: Image.asset('assets/images/NS.png', cacheWidth: (300 * widthRatio * 2.5).round().clamp(1, 4096).toInt(), fit: BoxFit.contain),
                         ),
                       ),
                     ],
@@ -179,7 +181,7 @@ class _PageQuestionState extends State<PageQuestion> {
                   height: 400 * heightRatio,   // size box #3
                   child: SingleChildScrollView(
                     scrollDirection: Axis.horizontal,
-                    child: Image.asset('assets/images/$visibleImage', fit: BoxFit.fitHeight),
+                    child: Image.asset('assets/images/$visibleImage', cacheHeight: (400 * heightRatio * 2.5).round().clamp(1, 4096).toInt(), fit: BoxFit.fitHeight),
                   ),
                 ),
               ),
@@ -191,7 +193,7 @@ class _PageQuestionState extends State<PageQuestion> {
               child: SizedBox(
                 width: 200 * widthRatio,
                 height: 200 * heightRatio,
-                child: Image.asset('assets/images/scroll_leftright.png', fit: BoxFit.contain),
+                child: Image.asset('assets/images/scroll_leftright.png', cacheWidth: (200 * widthRatio * 2.5).round().clamp(1, 4096).toInt(), fit: BoxFit.contain),
               ),
             ),
           if (showCloseManual)
@@ -203,7 +205,7 @@ class _PageQuestionState extends State<PageQuestion> {
                 child: SizedBox(
                   width: 200 * widthRatio,
                   height: 50 * heightRatio,
-                  child: Image.asset('assets/images/close_manual.png', fit: BoxFit.cover),
+                  child: Image.asset('assets/images/close_manual.png', cacheWidth: (200 * widthRatio * 2.5).round().clamp(1, 4096).toInt(), fit: BoxFit.cover),
                 ),
               ),
             ),

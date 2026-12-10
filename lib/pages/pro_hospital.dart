@@ -95,6 +95,7 @@ class _ProHospitalState extends State<ProHospital> {
                 height: 50 * heightRatio,
                 child: Image.asset(
                   'assets/images/logo.png',
+                  cacheWidth: (200 * widthRatio * 2.5).round().clamp(1, 4096).toInt(),
                   fit: BoxFit.contain,
                 ),
               ),
@@ -112,6 +113,7 @@ class _ProHospitalState extends State<ProHospital> {
                 height: 50 * heightRatio,
                 child: Image.asset(
                   'assets/images/logo_toptop.png',
+                  cacheWidth: (85 * widthRatio * 2.5).round().clamp(1, 4096).toInt(),
                   fit: BoxFit.contain,
                 ),
               ),
@@ -149,6 +151,7 @@ class _ProHospitalState extends State<ProHospital> {
                 height: 50 * heightRatio,
                 child: Image.asset(
                   'assets/images/icon_home_basic.png',
+                  cacheWidth: (93 * widthRatio * 2.5).round().clamp(1, 4096).toInt(),
                   fit: BoxFit.contain,
                 ),
               ),
@@ -162,6 +165,7 @@ class _ProHospitalState extends State<ProHospital> {
               height: 50 * heightRatio,
               child: Image.asset(
                 'assets/images/icon_hos_color.png',
+                cacheWidth: (93 * widthRatio * 2.5).round().clamp(1, 4096).toInt(),
                 fit: BoxFit.contain,
               ),
             ),
@@ -179,6 +183,7 @@ class _ProHospitalState extends State<ProHospital> {
                 height: 50 * heightRatio,
                 child: Image.asset(
                   'assets/images/icon_adm_basic.png',
+                  cacheWidth: (93 * widthRatio * 2.5).round().clamp(1, 4096).toInt(),
                   fit: BoxFit.contain,
                 ),
               ),
@@ -197,6 +202,7 @@ class _ProHospitalState extends State<ProHospital> {
                 height: 50 * heightRatio,
                 child: Image.asset(
                   'assets/images/icon_faq_basic.png',
+                  cacheWidth: (93 * widthRatio * 2.5).round().clamp(1, 4096).toInt(),
                   fit: BoxFit.contain,
                 ),
               ),
@@ -213,31 +219,31 @@ class _ProHospitalState extends State<ProHospital> {
                   children: [
                     GestureDetector(
                       onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const PageNS1())),
-                      child: Image.asset('assets/images/open_NS1.png', fit: BoxFit.contain),
+                      child: Image.asset('assets/images/open_NS1.png', cacheWidth: (320 * widthRatio * 2.5).round().clamp(1, 4096).toInt(), fit: BoxFit.contain),
                     ),
                     GestureDetector(
                       onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const PageOS2())),
-                      child: Image.asset('assets/images/open_OS2.png', fit: BoxFit.contain),
+                      child: Image.asset('assets/images/open_OS2.png', cacheWidth: (320 * widthRatio * 2.5).round().clamp(1, 4096).toInt(), fit: BoxFit.contain),
                     ),
                     GestureDetector(
                       onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const PageOS1())),
-                      child: Image.asset('assets/images/open_OS1.png', fit: BoxFit.contain),
+                      child: Image.asset('assets/images/open_OS1.png', cacheWidth: (320 * widthRatio * 2.5).round().clamp(1, 4096).toInt(), fit: BoxFit.contain),
                     ),
                     GestureDetector(
                       onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const PageNS2())),
-                      child: Image.asset('assets/images/open_NS2.png', fit: BoxFit.contain),
+                      child: Image.asset('assets/images/open_NS2.png', cacheWidth: (320 * widthRatio * 2.5).round().clamp(1, 4096).toInt(), fit: BoxFit.contain),
                     ),
                     GestureDetector(
                       onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const PageOS3())),
-                      child: Image.asset('assets/images/open_OS3.png', fit: BoxFit.contain),
+                      child: Image.asset('assets/images/open_OS3.png', cacheWidth: (320 * widthRatio * 2.5).round().clamp(1, 4096).toInt(), fit: BoxFit.contain),
                     ),
                     GestureDetector(
                       onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const PageMri())),
-                      child: Image.asset('assets/images/open_mri.png', fit: BoxFit.contain),
+                      child: Image.asset('assets/images/open_mri.png', cacheWidth: (320 * widthRatio * 2.5).round().clamp(1, 4096).toInt(), fit: BoxFit.contain),
                     ),
                     GestureDetector(
                       onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const PagePt())),
-                      child: Image.asset('assets/images/open_pt.png', fit: BoxFit.contain),
+                      child: Image.asset('assets/images/open_pt.png', cacheWidth: (320 * widthRatio * 2.5).round().clamp(1, 4096).toInt(), fit: BoxFit.contain),
                     ),
                     const SizedBox(height: 30),
                   ],
@@ -254,6 +260,7 @@ class _ProHospitalState extends State<ProHospital> {
                 height: 150 * heightRatio,
                 child: Image.asset(
                   'assets/images/scroll_updown.png',
+                  cacheWidth: (150 * widthRatio * 2.5).round().clamp(1, 4096).toInt(),
                   fit: BoxFit.contain,
                 ),
               ),

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:video_player/video_player.dart';
+import '../main.dart' show appRouteObserver;
 import 'package:url_launcher/url_launcher.dart';
 import 'page_select.dart';
 import 'pro_adm.dart';
@@ -16,7 +17,7 @@ class ProHome extends StatefulWidget {
   State<ProHome> createState() => _ProHomeState();
 }
 
-class _ProHomeState extends State<ProHome> {
+class _ProHomeState extends State<ProHome> with WidgetsBindingObserver, RouteAware {
   late VideoPlayerController _videoController;
   bool showScroll = true;
   bool _showNetworkWarning = false;   // 2.0.5_g
@@ -24,9 +25,11 @@ class _ProHomeState extends State<ProHome> {
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     _videoController = VideoPlayerController.network(
       'https://res.cloudinary.com/dvax38khk/video/upload/v1737937828/video_home_ruztav.mp4',
     )..initialize().then((_) {
+      if (!mounted) return;
       setState(() {
         _videoController.play();
       });
@@ -55,8 +58,31 @@ class _ProHomeState extends State<ProHome> {
 // 2.0.5_g
   @override
   void dispose() {
+    appRouteObserver.unsubscribe(this);
+    WidgetsBinding.instance.removeObserver(this);
     _videoController.dispose();
     super.dispose();
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final route = ModalRoute.of(context);
+    if (route != null) appRouteObserver.subscribe(this, route);
+  }
+
+  // 다른 화면이 위에 push되면 영상을 일시정지 (복귀 시 자동 재생하지 않음)
+  @override
+  void didPushNext() {
+    final c = _videoController;
+    if (c != null && c.value.isInitialized) c.pause();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.paused || state == AppLifecycleState.inactive) {
+      if (_videoController.value.isInitialized) _videoController.pause();
+    }
   }
   void launchLink(String url) async {
     final Uri uri = Uri.parse(url);
@@ -126,23 +152,23 @@ class _ProHomeState extends State<ProHome> {
                   children: [
                     GestureDetector(
                       onTap: () => launchLink('https://www.youtube.com/watch?v=8jmPpfxQZm8'),
-                      child: Image.asset('assets/images/youtube_cervical.png', fit: BoxFit.contain),
+                      child: Image.asset('assets/images/youtube_cervical.png', cacheWidth: (320 * widthRatio * 2.5).round().clamp(1, 4096).toInt(), fit: BoxFit.contain),
                     ),
                     GestureDetector(
                       onTap: () => launchLink('https://www.youtube.com/watch?v=x8KRLBqDwIM'),
-                      child: Image.asset('assets/images/youtube_wrist.png', fit: BoxFit.contain),
+                      child: Image.asset('assets/images/youtube_wrist.png', cacheWidth: (320 * widthRatio * 2.5).round().clamp(1, 4096).toInt(), fit: BoxFit.contain),
                     ),
                     GestureDetector(
                       onTap: () => launchLink('https://www.youtube.com/watch?v=KH0xPpMb14g'),
-                      child: Image.asset('assets/images/youtube_elbow.png', fit: BoxFit.contain),
+                      child: Image.asset('assets/images/youtube_elbow.png', cacheWidth: (320 * widthRatio * 2.5).round().clamp(1, 4096).toInt(), fit: BoxFit.contain),
                     ),
                     GestureDetector(
                       onTap: () => launchLink('https://www.youtube.com/watch?v=8oCsA5yG5tw'),
-                      child: Image.asset('assets/images/youtube_knee.png', fit: BoxFit.contain),
+                      child: Image.asset('assets/images/youtube_knee.png', cacheWidth: (320 * widthRatio * 2.5).round().clamp(1, 4096).toInt(), fit: BoxFit.contain),
                     ),
                     GestureDetector(
                       onTap: () => launchLink('https://www.youtube.com/watch?v=TodbX412D-o'),
-                      child: Image.asset('assets/images/youtube_lumbar.png', fit: BoxFit.contain),
+                      child: Image.asset('assets/images/youtube_lumbar.png', cacheWidth: (320 * widthRatio * 2.5).round().clamp(1, 4096).toInt(), fit: BoxFit.contain),
                     ),
                     const SizedBox(height: 30),
                   ],
@@ -160,6 +186,7 @@ class _ProHomeState extends State<ProHome> {
                 height: 150 * heightRatio,
                 child: Image.asset(
                   'assets/images/scroll_updown.png',
+                  cacheWidth: (150 * widthRatio * 2.5).round().clamp(1, 4096).toInt(),
                   fit: BoxFit.contain,
                 ),
               ),
@@ -178,6 +205,7 @@ class _ProHomeState extends State<ProHome> {
                 height: 50 * heightRatio,
                 child: Image.asset(
                   'assets/images/logo.png',
+                  cacheWidth: (200 * widthRatio * 2.5).round().clamp(1, 4096).toInt(),
                   fit: BoxFit.contain,
                 ),
               ),
@@ -195,6 +223,7 @@ class _ProHomeState extends State<ProHome> {
                 height: 50 * heightRatio,
                 child: Image.asset(
                   'assets/images/logo_toptop.png',
+                  cacheWidth: (85 * widthRatio * 2.5).round().clamp(1, 4096).toInt(),
                   fit: BoxFit.contain,
                 ),
               ),
@@ -211,6 +240,7 @@ class _ProHomeState extends State<ProHome> {
                 'assets/images/banner_call.png',
                 width: 105 * widthRatio,
                 height: 35 * heightRatio,
+                cacheWidth: (105 * widthRatio * 2.5).round().clamp(1, 4096).toInt(),
                 fit: BoxFit.contain,
               ),
             ),
@@ -224,6 +254,7 @@ class _ProHomeState extends State<ProHome> {
                 'assets/images/banner_schedule.png',
                 width: 105 * widthRatio,
                 height: 35 * heightRatio,
+                cacheWidth: (105 * widthRatio * 2.5).round().clamp(1, 4096).toInt(),
                 fit: BoxFit.contain,
               ),
             ),
@@ -239,6 +270,7 @@ class _ProHomeState extends State<ProHome> {
                 'assets/images/banner_map.png',
                 width: 105 * widthRatio,
                 height: 35 * heightRatio,
+                cacheWidth: (105 * widthRatio * 2.5).round().clamp(1, 4096).toInt(),
                 fit: BoxFit.contain,
               ),
             ),
@@ -252,7 +284,7 @@ class _ProHomeState extends State<ProHome> {
               child: SizedBox(
                 width: 150 * widthRatio,
                 height: 150 * heightRatio,
-                child: Image.asset('assets/images/scroll_network.png', fit: BoxFit.contain),
+                child: Image.asset('assets/images/scroll_network.png', cacheWidth: (150 * widthRatio * 2.5).round().clamp(1, 4096).toInt(), fit: BoxFit.contain),
               ),
             ),
           // 2.0.5_g  
@@ -265,6 +297,7 @@ class _ProHomeState extends State<ProHome> {
               height: 50 * heightRatio,
               child: Image.asset(
                 'assets/images/icon_home_color.png',
+                cacheWidth: (93 * widthRatio * 2.5).round().clamp(1, 4096).toInt(),
                 fit: BoxFit.contain,
               ),
             ),
@@ -279,6 +312,7 @@ class _ProHomeState extends State<ProHome> {
                 height: 50 * heightRatio,
                 child: Image.asset(
                   'assets/images/icon_hos_basic.png',
+                  cacheWidth: (93 * widthRatio * 2.5).round().clamp(1, 4096).toInt(),
                   fit: BoxFit.contain,
                 ),
               ),
@@ -294,6 +328,7 @@ class _ProHomeState extends State<ProHome> {
                 height: 50 * heightRatio,
                 child: Image.asset(
                   'assets/images/icon_adm_basic.png',
+                  cacheWidth: (93 * widthRatio * 2.5).round().clamp(1, 4096).toInt(),
                   fit: BoxFit.contain,
                 ),
               ),
@@ -309,6 +344,7 @@ class _ProHomeState extends State<ProHome> {
                 height: 50 * heightRatio,
                 child: Image.asset(
                   'assets/images/icon_faq_basic.png',
+                  cacheWidth: (93 * widthRatio * 2.5).round().clamp(1, 4096).toInt(),
                   fit: BoxFit.contain,
                 ),
               ),
